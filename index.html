@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>暑假合理嗎？</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      text-align: center;
+      padding: 30px 20px;
+      background: linear-gradient(to top, #fefcea, #e0f7fa);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 2.4em;
+      color: #333;
+      margin-bottom: 30px;
+    }
+    .options, .confirm-buttons {
+      margin: 20px auto;
+    }
+    button {
+      padding: 16px 32px;
+      font-size: 18px;
+      margin: 12px;
+      border-radius: 12px;
+      border: none;
+      background-color: #ffeb3b;
+      color: #333;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease, background-color 0.3s;
+      position: relative;
+    }
+    button:hover {
+      background-color: #ffe600;
+    }
+    button:active {
+      transform: scale(0.95);
+    }
+    #message {
+      font-size: 2.4em;
+      color: #d32f2f;
+      margin-top: 40px;
+      font-weight: bold;
+      animation: popIn 0.5s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .confirm-buttons {
+      position: relative;
+      height: 200px;
+    }
+    .confirm-buttons button {
+      position: absolute;
+    }
+    .emoji {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="emoji">🏖️☀️</div>
+  <h1>暑假合理嗎？</h1>
+  <div class="options" id="optionArea">
+    <button id="btnYes">合理</button>
+    <button id="btnNo">不合理</button>
+  </div>
+  <div class="confirm-buttons" id="confirmArea" style="display:none;">
+    <button id="btnConfirm" style="left: 20%;">確定</button>
+    <button id="btnUncertain" style="right: 20%;">不確定</button>
+  </div>
+  <div id="message"></div>
+  <script>
+    const btnYes = document.getElementById('btnYes');
+    const btnNo = document.getElementById('btnNo');
+    const btnConfirm = document.getElementById('btnConfirm');
+    const btnUncertain = document.getElementById('btnUncertain');
+    const optionArea = document.getElementById('optionArea');
+    const confirmArea = document.getElementById('confirmArea');
+    const messageDiv = document.getElementById('message');
+
+    function moveButtonRandomly(button, area) {
+      const parent = area.getBoundingClientRect();
+      const maxX = parent.width - 140;
+      const maxY = parent.height - 60;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      button.style.position = 'absolute';
+      button.style.left = `${x}px`;
+      button.style.top = `${y}px`;
+    }
+
+    btnYes.addEventListener('mouseover', () => moveButtonRandomly(btnYes, optionArea));
+    btnYes.addEventListener('click', () => moveButtonRandomly(btnYes, optionArea));
+    btnYes.addEventListener('touchstart', () => moveButtonRandomly(btnYes, optionArea));
+
+    btnNo.addEventListener('click', () => {
+      optionArea.style.display = 'none';
+      confirmArea.style.display = 'block';
+    });
+
+    btnUncertain.addEventListener('mouseover', () => moveButtonRandomly(btnUncertain, confirmArea));
+    btnUncertain.addEventListener('click', () => moveButtonRandomly(btnUncertain, confirmArea));
+    btnUncertain.addEventListener('touchstart', () => moveButtonRandomly(btnUncertain, confirmArea));
+
+    btnConfirm.addEventListener('click', () => {
+      confirmArea.style.display = 'none';
+      messageDiv.textContent = '就知道你最愛學校 😏';
+    });
+  </script>
+</body>
+</html>
